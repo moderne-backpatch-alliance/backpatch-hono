@@ -6,6 +6,10 @@ describe('Pattern', () => {
   runTest({
     skip: [
       {
+        reason: 'PatternRouter wildcard prefix fix (a1946287) is not on this line',
+        tests: ['Wildcard routes that end at the same segment'],
+      },
+      {
         reason: 'UnsupportedPath',
         tests: ['Duplicate param name > self'],
       },

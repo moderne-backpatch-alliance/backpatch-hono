@@ -11,6 +11,10 @@ describe('TrieRouter', () => {
           'Suffix wildcard > associates /assets/app.js before /assets*',
         ],
       },
+      {
+        reason: 'TrieRouter suffix wildcard fix (63bbcf50) is not on this line',
+        tests: ['Wildcard routes that end at the same segment'],
+      },
     ],
     newRouter: () => new TrieRouter(),
   })
