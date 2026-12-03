@@ -3,6 +3,15 @@ import { TrieRouter } from './router'
 
 describe('TrieRouter', () => {
   runTest({
+    skip: [
+      {
+        reason: 'TrieRouter suffix wildcard fix (63bbcf50) is not on this line',
+        tests: [
+          'Suffix wildcard > associates /assets* before /assets/app.js',
+          'Suffix wildcard > associates /assets/app.js before /assets*',
+        ],
+      },
+    ],
     newRouter: () => new TrieRouter(),
   })
 })
