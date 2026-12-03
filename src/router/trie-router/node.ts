@@ -2,6 +2,7 @@ import type { Params } from '../../router'
 import { METHOD_NAME_ALL } from '../../router'
 import type { Pattern } from '../../utils/url'
 import { getPattern, splitPath, splitRoutingPath } from '../../utils/url'
+import { createNullObject } from '../utils'
 
 type HandlerSet<T> = {
   handler: T
@@ -13,7 +14,7 @@ type HandlerParamsSet<T> = HandlerSet<T> & {
   params: Record<string, string>
 }
 
-const emptyParams = Object.create(null)
+const emptyParams = createNullObject()
 
 const hasChildren = (children: Record<string, unknown>): boolean => {
   for (const _ in children) {
@@ -31,7 +32,7 @@ export class Node<T> {
   #params: Record<string, string> = emptyParams
 
   constructor(method?: string, handler?: T, children?: Record<string, Node<T>>) {
-    this.#children = children || Object.create(null)
+    this.#children = children || createNullObject()
     this.#methods = []
     if (method && handler) {
       const m: Record<string, HandlerSet<T>> = Object.create(null)
@@ -96,7 +97,7 @@ export class Node<T> {
       const handlerSet = (m[method] || m[METHOD_NAME_ALL]) as HandlerParamsSet<T>
       const processedSet: Record<number, boolean> = {}
       if (handlerSet !== undefined) {
-        handlerSet.params = Object.create(null)
+        handlerSet.params = createNullObject()
         handlerSets.push(handlerSet)
         if (nodeParams !== emptyParams || (params && params !== emptyParams)) {
           for (let i = 0, len = handlerSet.possibleKeys.length; i < len; i++) {
